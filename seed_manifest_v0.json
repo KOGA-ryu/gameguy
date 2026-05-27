@@ -1,0 +1,71 @@
+{
+  "schema": "seed_manifest_v0",
+  "repo": "gameguy",
+  "purpose": "Clean Linux production workspace seeded from the Mac prototype repo.",
+  "source_repo": "/Users/kogaryu/game/mosaic_dungeon_floor_v0",
+  "target_repo": "/home/kogaRyu/gameguy",
+  "copy_lanes": [
+    {
+      "lane": "workflow",
+      "copy": [
+        "goal/dex_workflow/agent_profile_catalog_v0.json",
+        "goal/dex_workflow/agent_profile_selection_v0.md",
+        "goal/dex_workflow/agent_profiles/",
+        "goal/dex_workflow/hierarchy/",
+        "goal/dex_workflow/templates/"
+      ]
+    },
+    {
+      "lane": "geometry_and_topology_dictionaries",
+      "copy": [
+        "geometry_dictionary/",
+        "topology_dictionary/"
+      ],
+      "target": "dictionaries/"
+    },
+    {
+      "lane": "architecture_data",
+      "copy": [
+        "contracts/",
+        "data/architecture/contracts/",
+        "data/architecture/map_templates/",
+        "data/architecture/taxonomy/source_measurements/"
+      ]
+    },
+    {
+      "lane": "selected_scripts",
+      "copy": [],
+      "rule": "Scripts must be selected only after output ownership is known."
+    }
+  ],
+  "exclude": [
+    "outputs/",
+    "proofs/",
+    "goal/architecture/blender_tests/",
+    "goal/architecture/map_templates_v0/",
+    "goal/architecture/map_templates_v1/",
+    "goal/architecture/map_templates_v2/",
+    "pattern_lab_2d/.venv/",
+    "__pycache__/",
+    "*.pyc",
+    ".DS_Store",
+    "*.blend1",
+    "*.zip"
+  ],
+  "regenerate_on_linux": [
+    "proof renders",
+    "compiled map graphs",
+    "asset proof scenes",
+    "terrain proof outputs",
+    "pathway compiled outputs"
+  ],
+  "rules": [
+    "Do not copy generated outputs unless explicitly promoted.",
+    "Every generator must emit an output manifest.",
+    "Every worker prompt must specify output roots.",
+    "Generated outputs go under outputs/ or proofs/.",
+    "Receipts go under receipts/.",
+    "Workflow prompts and reports go under workflow/."
+  ],
+  "next_step": "Copy workflow control files first, then validate the clean repo before importing scripts."
+}

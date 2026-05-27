@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "output_manifest_v0.schema.json",
+  "title": "Output Manifest v0",
+  "type": "object",
+  "required": [
+    "schema",
+    "generator_id",
+    "repo",
+    "default_roots",
+    "inputs",
+    "direct_outputs",
+    "receipts",
+    "proof_outputs",
+    "regeneration_policy"
+  ],
+  "properties": {
+    "schema": {
+      "const": "output_manifest_v0"
+    },
+    "generator_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "default_roots": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/path_record"
+      }
+    },
+    "direct_outputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/path_record"
+      }
+    },
+    "receipts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/path_record"
+      }
+    },
+    "proof_outputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/path_record"
+      }
+    },
+    "downstream_expected_outputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/path_record"
+      },
+      "default": []
+    },
+    "safe_to_delete_and_regenerate": {
+      "type": "boolean",
+      "default": false
+    },
+    "regeneration_policy": {
+      "type": "string",
+      "enum": [
+        "source_of_truth",
+        "regenerable",
+        "proof_only",
+        "manual_review_required"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    }
+  },
+  "$defs": {
+    "path_record": {
+      "type": "object",
+      "required": [
+        "path",
+        "kind"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
