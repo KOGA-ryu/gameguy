@@ -1,0 +1,205 @@
+{
+  "schema": "dex_agent_profile_catalog_v0",
+  "created_for": "mosaic_dungeon_floor_v0",
+  "planner_must_select_profile": true,
+  "profiles": [
+    {
+      "profile_id": "planner_batch_planner",
+      "dex_id": "planner_dex",
+      "path": "workflow/agent_profiles/command_center/planner_batch_planner/AGENTS.md",
+      "work_type": "planning"
+    },
+    {
+      "profile_id": "planner_worker_prompt_author",
+      "dex_id": "planner_dex",
+      "path": "workflow/agent_profiles/command_center/planner_worker_prompt_author/AGENTS.md",
+      "work_type": "planning"
+    },
+    {
+      "profile_id": "head_reviewer_rollup_synthesis",
+      "dex_id": "head_reviewer_dex",
+      "path": "workflow/agent_profiles/command_center/head_reviewer_rollup_synthesis/AGENTS.md",
+      "work_type": "review_rollup"
+    },
+    {
+      "profile_id": "head_reviewer_escalation_triage",
+      "dex_id": "head_reviewer_dex",
+      "path": "workflow/agent_profiles/command_center/head_reviewer_escalation_triage/AGENTS.md",
+      "work_type": "review_rollup"
+    },
+    {
+      "profile_id": "asset_measured_components",
+      "dex_id": "asset_dex",
+      "path": "workflow/agent_profiles/worker/asset_dex/measured_components/AGENTS.md",
+      "work_type": "heavy_coding"
+    },
+    {
+      "profile_id": "asset_connector_kit",
+      "dex_id": "asset_dex",
+      "path": "workflow/agent_profiles/worker/asset_dex/connector_asset_kit/AGENTS.md",
+      "work_type": "heavy_coding"
+    },
+    {
+      "profile_id": "asset_dictionary_integration",
+      "dex_id": "asset_dex",
+      "path": "workflow/agent_profiles/worker/asset_dex/dictionary_integration/AGENTS.md",
+      "work_type": "medium_coding"
+    },
+    {
+      "profile_id": "map_new_template",
+      "dex_id": "map_editor_dex",
+      "path": "workflow/agent_profiles/worker/map_editor_dex/new_map_template/AGENTS.md",
+      "work_type": "data_authoring"
+    },
+    {
+      "profile_id": "map_plot_socket_authoring",
+      "dex_id": "map_editor_dex",
+      "path": "workflow/agent_profiles/worker/map_editor_dex/plot_socket_authoring/AGENTS.md",
+      "work_type": "data_authoring"
+    },
+    {
+      "profile_id": "map_compile_adapter",
+      "dex_id": "map_editor_dex",
+      "path": "workflow/agent_profiles/worker/map_editor_dex/compile_adapter/AGENTS.md",
+      "work_type": "medium_coding"
+    },
+    {
+      "profile_id": "pathway_plug_contracts",
+      "dex_id": "pathway_dex",
+      "path": "workflow/agent_profiles/worker/pathway_dex/plug_contracts/AGENTS.md",
+      "work_type": "medium_coding"
+    },
+    {
+      "profile_id": "pathway_connector_route_compiler",
+      "dex_id": "pathway_dex",
+      "path": "workflow/agent_profiles/worker/pathway_dex/connector_route_compiler/AGENTS.md",
+      "work_type": "heavy_coding"
+    },
+    {
+      "profile_id": "pathway_asset_placement",
+      "dex_id": "pathway_dex",
+      "path": "workflow/agent_profiles/worker/pathway_dex/pathway_asset_placement/AGENTS.md",
+      "work_type": "heavy_coding"
+    },
+    {
+      "profile_id": "terrain_hex_surface_graph",
+      "dex_id": "terrain_dex",
+      "path": "workflow/agent_profiles/worker/terrain_dex/hex_surface_graph/AGENTS.md",
+      "work_type": "heavy_coding"
+    },
+    {
+      "profile_id": "terrain_profile_bending",
+      "dex_id": "terrain_dex",
+      "path": "workflow/agent_profiles/worker/terrain_dex/profile_bending/AGENTS.md",
+      "work_type": "heavy_coding"
+    },
+    {
+      "profile_id": "terrain_seam_fold_policy",
+      "dex_id": "terrain_dex",
+      "path": "workflow/agent_profiles/worker/terrain_dex/seam_fold_policy/AGENTS.md",
+      "work_type": "heavy_coding"
+    },
+    {
+      "profile_id": "building_graph_layout",
+      "dex_id": "building_dex",
+      "path": "workflow/agent_profiles/worker/building_dex/building_graph_layout/AGENTS.md",
+      "work_type": "heavy_coding"
+    },
+    {
+      "profile_id": "building_orientation_entrance_rules",
+      "dex_id": "building_dex",
+      "path": "workflow/agent_profiles/worker/building_dex/orientation_entrance_rules/AGENTS.md",
+      "work_type": "heavy_coding"
+    },
+    {
+      "profile_id": "building_variant_attachment_bake",
+      "dex_id": "building_dex",
+      "path": "workflow/agent_profiles/worker/building_dex/variant_attachment_bake/AGENTS.md",
+      "work_type": "heavy_coding"
+    },
+    {
+      "profile_id": "render_blender_proof_scene",
+      "dex_id": "render_dex",
+      "path": "workflow/agent_profiles/worker/render_dex/blender_proof_scene/AGENTS.md",
+      "work_type": "visual_proof"
+    },
+    {
+      "profile_id": "render_diagnostic_view_set",
+      "dex_id": "render_dex",
+      "path": "workflow/agent_profiles/worker/render_dex/diagnostic_view_set/AGENTS.md",
+      "work_type": "visual_proof"
+    },
+    {
+      "profile_id": "validator_schema_contract",
+      "dex_id": "validator_dex",
+      "path": "workflow/agent_profiles/worker/validator_dex/schema_contract_validation/AGENTS.md",
+      "work_type": "heavy_coding"
+    },
+    {
+      "profile_id": "validator_behavior_regression",
+      "dex_id": "validator_dex",
+      "path": "workflow/agent_profiles/worker/validator_dex/behavior_regression_validation/AGENTS.md",
+      "work_type": "heavy_coding"
+    },
+    {
+      "profile_id": "validator_receipt_claim_audit",
+      "dex_id": "validator_dex",
+      "path": "workflow/agent_profiles/worker/validator_dex/receipt_claim_audit/AGENTS.md",
+      "work_type": "medium_coding"
+    },
+    {
+      "profile_id": "reviewer_forensic_code_review",
+      "dex_id": "reviewer_dex",
+      "path": "workflow/agent_profiles/reviewer/forensic_code_review/AGENTS.md",
+      "work_type": "review"
+    },
+    {
+      "profile_id": "reviewer_cleanup_organizer",
+      "dex_id": "reviewer_dex",
+      "path": "workflow/agent_profiles/reviewer/cleanup_organizer/AGENTS.md",
+      "work_type": "cleanup"
+    },
+    {
+      "profile_id": "reviewer_behavior_preserving_refactor",
+      "dex_id": "reviewer_dex",
+      "path": "workflow/agent_profiles/reviewer/behavior_preserving_refactor/AGENTS.md",
+      "work_type": "refactor"
+    },
+    {
+      "profile_id": "reviewer_reporting_documentation",
+      "dex_id": "reviewer_dex",
+      "path": "workflow/agent_profiles/reviewer/reporting_documentation/AGENTS.md",
+      "work_type": "documentation"
+    },
+    {
+      "profile_id": "research_source_fetch_packet",
+      "dex_id": "side_researcher_dex",
+      "path": "workflow/agent_profiles/side_roles/side_researcher_dex/source_fetch_packet/AGENTS.md",
+      "work_type": "research"
+    },
+    {
+      "profile_id": "research_measurement_extraction",
+      "dex_id": "side_researcher_dex",
+      "path": "workflow/agent_profiles/side_roles/side_researcher_dex/measurement_extraction/AGENTS.md",
+      "work_type": "research"
+    },
+    {
+      "profile_id": "janitor_bucket_cleanup",
+      "dex_id": "janitor_dex",
+      "path": "workflow/agent_profiles/side_roles/janitor_dex/bucket_cleanup/AGENTS.md",
+      "work_type": "cleanup"
+    },
+    {
+      "profile_id": "janitor_repo_structure_hygiene",
+      "dex_id": "janitor_dex",
+      "path": "workflow/agent_profiles/side_roles/janitor_dex/repo_structure_hygiene/AGENTS.md",
+      "work_type": "cleanup"
+    },
+    {
+      "profile_id": "janitor_stale_output_archive",
+      "dex_id": "janitor_dex",
+      "path": "workflow/agent_profiles/side_roles/janitor_dex/stale_output_archive/AGENTS.md",
+      "work_type": "cleanup"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "schema": "dex_role_registry_v0",
+  "created_for": "mosaic_dungeon_floor_v0",
+  "command_center_machine": "macbook",
+  "worker_machine_future": "linux_box",
+  "roles": [
+    {
+      "role_id": "planner_dex",
+      "machine": "macbook",
+      "authority": "plans_only",
+      "reports_to": "user",
+      "receives_from": [
+        "head_reviewer_dex",
+        "user"
+      ],
+      "writes_to": [
+        "workflow/command_center/planner_dex/plans",
+        "workflow/prompts/<worker_dex>/ready"
+      ],
+      "forbidden_actions": [
+        "implement_code",
+        "generate_assets",
+        "approve_own_plan_as_complete"
+      ]
+    },
+    {
+      "role_id": "head_reviewer_dex",
+      "machine": "macbook",
+      "authority": "review_rollup",
+      "reports_to": "planner_dex",
+      "receives_from": [
+        "asset_reviewer_dex",
+        "map_editor_reviewer_dex",
+        "pathway_reviewer_dex",
+        "terrain_reviewer_dex",
+        "building_reviewer_dex",
+        "render_reviewer_dex",
+        "validator_reviewer_dex",
+        "side_researcher_dex",
+        "janitor_dex"
+      ],
+      "writes_to": [
+        "workflow/command_center/head_reviewer_dex/rollups",
+        "workflow/command_center/planner_dex/inbox"
+      ],
+      "forbidden_actions": [
+        "perform_worker_build",
+        "silently_accept_failed_validation"
+      ]
+    },
+    {
+      "role_id": "asset_dex",
+      "machine": "linux_box_future",
+      "authority": "worker",
+      "reports_to": "asset_reviewer_dex",
+      "prompt_bucket": "workflow/prompts/asset_dex/ready",
+      "report_inbox": "workflow/reports/asset_dex/inbox"
+    },
+    {
+      "role_id": "map_editor_dex",
+      "machine": "linux_box_future",
+      "authority": "worker",
+      "reports_to": "map_editor_reviewer_dex",
+      "prompt_bucket": "workflow/prompts/map_editor_dex/ready",
+      "report_inbox": "workflow/reports/map_editor_dex/inbox"
+    },
+    {
+      "role_id": "pathway_dex",
+      "machine": "linux_box_future",
+      "authority": "worker",
+      "reports_to": "pathway_reviewer_dex",
+      "prompt_bucket": "workflow/prompts/pathway_dex/ready",
+      "report_inbox": "workflow/reports/pathway_dex/inbox"
+    },
+    {
+      "role_id": "terrain_dex",
+      "machine": "linux_box_future",
+      "authority": "worker",
+      "reports_to": "terrain_reviewer_dex",
+      "prompt_bucket": "workflow/prompts/terrain_dex/ready",
+      "report_inbox": "workflow/reports/terrain_dex/inbox"
+    },
+    {
+      "role_id": "building_dex",
+      "machine": "linux_box_future",
+      "authority": "worker",
+      "reports_to": "building_reviewer_dex",
+      "prompt_bucket": "workflow/prompts/building_dex/ready",
+      "report_inbox": "workflow/reports/building_dex/inbox"
+    },
+    {
+      "role_id": "render_dex",
+      "machine": "linux_box_future",
+      "authority": "worker",
+      "reports_to": "render_reviewer_dex",
+      "prompt_bucket": "workflow/prompts/render_dex/ready",
+      "report_inbox": "workflow/reports/render_dex/inbox"
+    },
+    {
+      "role_id": "validator_dex",
+      "machine": "linux_box_future",
+      "authority": "worker",
+      "reports_to": "validator_reviewer_dex",
+      "prompt_bucket": "workflow/prompts/validator_dex/ready",
+      "report_inbox": "workflow/reports/validator_dex/inbox"
+    },
+    {
+      "role_id": "side_researcher_dex",
+      "machine": "linux_box_future",
+      "authority": "research_only",
+      "reports_to": "head_reviewer_dex",
+      "prompt_bucket": "workflow/linux_node/side_researcher_dex/prompts",
+      "report_inbox": "workflow/linux_node/side_researcher_dex/reports"
+    },
+    {
+      "role_id": "janitor_dex",
+      "machine": "linux_box_future",
+      "authority": "cleanup_only",
+      "reports_to": "head_reviewer_dex",
+      "prompt_bucket": "workflow/linux_node/janitor_dex/prompts",
+      "report_inbox": "workflow/linux_node/janitor_dex/reports"
+    }
+  ],
+  "reviewer_roles": [
+    "asset_reviewer_dex",
+    "map_editor_reviewer_dex",
+    "pathway_reviewer_dex",
+    "terrain_reviewer_dex",
+    "building_reviewer_dex",
+    "render_reviewer_dex",
+    "validator_reviewer_dex"
+  ],
+  "reviewer_pairs": [
+    {
+      "worker_dex": "asset_dex",
+      "reviewer_dex": "asset_reviewer_dex",
+      "worker_report_inbox": "workflow/reports/asset_dex/inbox",
+      "reviewer_queue": "workflow/linux_node/reviewers/asset_reviewer_dex/review_queue",
+      "reviewer_reports": "workflow/linux_node/reviewers/asset_reviewer_dex/reports",
+      "head_reviewer_inbox": "workflow/command_center/head_reviewer_dex/inbox"
+    },
+    {
+      "worker_dex": "map_editor_dex",
+      "reviewer_dex": "map_editor_reviewer_dex",
+      "worker_report_inbox": "workflow/reports/map_editor_dex/inbox",
+      "reviewer_queue": "workflow/linux_node/reviewers/map_editor_reviewer_dex/review_queue",
+      "reviewer_reports": "workflow/linux_node/reviewers/map_editor_reviewer_dex/reports",
+      "head_reviewer_inbox": "workflow/command_center/head_reviewer_dex/inbox"
+    },
+    {
+      "worker_dex": "pathway_dex",
+      "reviewer_dex": "pathway_reviewer_dex",
+      "worker_report_inbox": "workflow/reports/pathway_dex/inbox",
+      "reviewer_queue": "workflow/linux_node/reviewers/pathway_reviewer_dex/review_queue",
+      "reviewer_reports": "workflow/linux_node/reviewers/pathway_reviewer_dex/reports",
+      "head_reviewer_inbox": "workflow/command_center/head_reviewer_dex/inbox"
+    },
+    {
+      "worker_dex": "terrain_dex",
+      "reviewer_dex": "terrain_reviewer_dex",
+      "worker_report_inbox": "workflow/reports/terrain_dex/inbox",
+      "reviewer_queue": "workflow/linux_node/reviewers/terrain_reviewer_dex/review_queue",
+      "reviewer_reports": "workflow/linux_node/reviewers/terrain_reviewer_dex/reports",
+      "head_reviewer_inbox": "workflow/command_center/head_reviewer_dex/inbox"
+    },
+    {
+      "worker_dex": "building_dex",
+      "reviewer_dex": "building_reviewer_dex",
+      "worker_report_inbox": "workflow/reports/building_dex/inbox",
+      "reviewer_queue": "workflow/linux_node/reviewers/building_reviewer_dex/review_queue",
+      "reviewer_reports": "workflow/linux_node/reviewers/building_reviewer_dex/reports",
+      "head_reviewer_inbox": "workflow/command_center/head_reviewer_dex/inbox"
+    },
+    {
+      "worker_dex": "render_dex",
+      "reviewer_dex": "render_reviewer_dex",
+      "worker_report_inbox": "workflow/reports/render_dex/inbox",
+      "reviewer_queue": "workflow/linux_node/reviewers/render_reviewer_dex/review_queue",
+      "reviewer_reports": "workflow/linux_node/reviewers/render_reviewer_dex/reports",
+      "head_reviewer_inbox": "workflow/command_center/head_reviewer_dex/inbox"
+    },
+    {
+      "worker_dex": "validator_dex",
+      "reviewer_dex": "validator_reviewer_dex",
+      "worker_report_inbox": "workflow/reports/validator_dex/inbox",
+      "reviewer_queue": "workflow/linux_node/reviewers/validator_reviewer_dex/review_queue",
+      "reviewer_reports": "workflow/linux_node/reviewers/validator_reviewer_dex/reports",
+      "head_reviewer_inbox": "workflow/command_center/head_reviewer_dex/inbox"
+    }
+  ]
+}
