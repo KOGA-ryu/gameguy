@@ -1,0 +1,125 @@
+#include "gameguy/chunk/ChunkBinary.hpp"
+#include "gameguy/chunk/ChunkTypes.hpp"
+
+#include <cstddef>
+#include <exception>
+#include <filesystem>
+#include <iostream>
+#include <string_view>
+
+namespace {
+
+enum class PreviewMode {
+    Height,
+    Masks
+};
+
+void printUsage(std::ostream& out) {
+    out << "usage: gameguy_chunk_preview <terrain.bin> [mode]\n";
+    out << "modes: height, masks\n";
+}
+
+bool parseMode(std::string_view value, PreviewMode& mode) {
+    if (value == "height") {
+        mode = PreviewMode::Height;
+        return true;
+    }
+
+    if (value == "masks") {
+        mode = PreviewMode::Masks;
+        return true;
+    }
+
+    return false;
+}
+
+char heightChar(float heightM) {
+    if (heightM <= 0.0f) {
+        return '.';
+    }
+    if (heightM <= 0.5f) {
+        return ',';
+    }
+    if (heightM <= 1.0f) {
+        return '-';
+    }
+    if (heightM <= 1.5f) {
+        return '+';
+    }
+    if (heightM <= 2.0f) {
+        return '^';
+    }
+
+    return 'A';
+}
+
+char maskChar(const gameguy::chunk::ChunkTerrain& terrain, std::size_t index) {
+    if (terrain.fallEdgeMask[index] != 0U) {
+        return '#';
+    }
+    if (terrain.slopeMask[index] != 0U) {
+        return 's';
+    }
+    if (terrain.walkableMask[index] != 0U) {
+        return '.';
+    }
+
+    return '?';
+}
+
+void printHeightPreview(const gameguy::chunk::ChunkTerrain& terrain) {
+    for (std::uint32_t y = 0; y < gameguy::chunk::kChunkTerrainHeight; ++y) {
+        for (std::uint32_t x = 0; x < gameguy::chunk::kChunkTerrainWidth; ++x) {
+            std::cout << heightChar(terrain.heightM[gameguy::chunk::cellIndex(x, y)]);
+        }
+        std::cout << '\n';
+    }
+
+    std::cout << "legend height: . <=0.0, , <=0.5, - <=1.0, + <=1.5, ^ <=2.0, A >2.0\n";
+}
+
+void printMasksPreview(const gameguy::chunk::ChunkTerrain& terrain) {
+    for (std::uint32_t y = 0; y < gameguy::chunk::kChunkTerrainHeight; ++y) {
+        for (std::uint32_t x = 0; x < gameguy::chunk::kChunkTerrainWidth; ++x) {
+            std::cout << maskChar(terrain, gameguy::chunk::cellIndex(x, y));
+        }
+        std::cout << '\n';
+    }
+
+    std::cout << "legend masks: # fall edge, s slope, . walkable, ? blocked/unknown\n";
+}
+
+} // namespace
+
+int main(int argc, char** argv) {
+    if (argc < 2 || argc > 3) {
+        printUsage(std::cerr);
+        return 2;
+    }
+
+    PreviewMode mode = PreviewMode::Height;
+    if (argc == 3 && !parseMode(argv[2], mode)) {
+        std::cerr << "unknown mode: " << argv[2] << '\n';
+        printUsage(std::cerr);
+        return 2;
+    }
+
+    try {
+        const gameguy::chunk::ChunkTerrain terrain =
+            gameguy::chunk::ChunkBinaryReader::readTerrain(std::filesystem::path{argv[1]});
+
+        switch (mode) {
+        case PreviewMode::Height:
+            printHeightPreview(terrain);
+            break;
+        case PreviewMode::Masks:
+            printMasksPreview(terrain);
+            break;
+        }
+
+        return 0;
+    } catch (const std::exception& error) {
+        std::cerr << "FAIL: " << error.what() << '\n';
+        return 1;
+    }
+}
