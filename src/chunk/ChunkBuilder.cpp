@@ -2,6 +2,7 @@
 
 #include "gameguy/chunk/ChunkGeometry.hpp"
 
+#include <algorithm>
 #include <array>
 #include <cassert>
 #include <cmath>
@@ -101,7 +102,8 @@ void ChunkBuilder::cutHeightDiscRaw(const ChunkSpec& spec, ChunkTerrain& terrain
     for (std::uint32_t y = 0; y < kChunkTerrainHeight; ++y) {
         for (std::uint32_t x = 0; x < kChunkTerrainWidth; ++x) {
             if (insideDisc(spec, x, y, op.centerM, op.radiusM)) {
-                terrain.heightM[geometry::cellIndexFor(x, y)] -= op.depthM;
+                float& heightM = terrain.heightM[geometry::cellIndexFor(x, y)];
+                heightM = std::max(spec.zMin, heightM - op.depthM);
             }
         }
     }

@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <exception>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 
 namespace {
@@ -127,9 +128,9 @@ void testFlattenRectOverridesEarlierDisc() {
             "later rect should override earlier disc at opposite center");
 }
 
-void testCutHeightDiscLowersHeight() {
+void testCutHeightDiscLowersHeightAndClampsToZMin() {
     const ChunkSpec spec;
-    const ChunkRecipe recipe{
+    const ChunkRecipe lowerRecipe{
         .ops = {
             ChunkRecipeOp{
                 .type = ChunkRecipeOp::Type::FillHeight,
@@ -146,14 +147,38 @@ void testCutHeightDiscLowersHeight() {
         },
     };
 
-    const ChunkRecipeResult result = ChunkRecipeExecutor::execute(spec, recipe);
+    const ChunkRecipeResult lowerResult = ChunkRecipeExecutor::execute(spec, lowerRecipe);
 
-    requireRecipeOk(result);
-    requireValidTerrain(spec, result.terrain);
-    require(result.terrain.heightM[geometry::cellIndexFor(15, 15)] == 0.5f,
+    requireRecipeOk(lowerResult);
+    requireValidTerrain(spec, lowerResult.terrain);
+    require(lowerResult.terrain.heightM[geometry::cellIndexFor(15, 15)] == 0.5f,
             "CutHeightDisc should lower cells inside the disc");
-    require(result.terrain.heightM[geometry::cellIndexFor(0, 0)] == 1.0f,
+    require(lowerResult.terrain.heightM[geometry::cellIndexFor(0, 0)] == 1.0f,
             "CutHeightDisc should not affect cells outside the disc");
+
+    const ChunkRecipe clampRecipe{
+        .ops = {
+            ChunkRecipeOp{
+                .type = ChunkRecipeOp::Type::FillHeight,
+                .fillHeight = FillHeightOp{.heightM = 0.5f},
+            },
+            ChunkRecipeOp{
+                .type = ChunkRecipeOp::Type::CutHeightDisc,
+                .cutHeightDisc = CutHeightDiscOp{
+                    .centerM = Vec2{0.0f, 0.0f},
+                    .radiusM = 1.0f,
+                    .depthM = 1.0f,
+                },
+            },
+        },
+    };
+
+    const ChunkRecipeResult clampResult = ChunkRecipeExecutor::execute(spec, clampRecipe);
+
+    requireRecipeOk(clampResult);
+    requireValidTerrain(spec, clampResult.terrain);
+    require(clampResult.terrain.heightM[geometry::cellIndexFor(15, 15)] == spec.zMin,
+            "CutHeightDisc should clamp cells to zMin");
 }
 
 void testOperationOrderIsDeterministic() {
@@ -281,6 +306,20 @@ void testRejectsZeroRectSize() {
     requireInvalid(result.report, "sizeM must be positive and finite");
 }
 
+void testRejectsNanHeight() {
+    const ChunkRecipe recipe{
+        .ops = {
+            ChunkRecipeOp{
+                .type = ChunkRecipeOp::Type::FillHeight,
+                .fillHeight = FillHeightOp{.heightM = std::numeric_limits<float>::quiet_NaN()},
+            },
+        },
+    };
+
+    const ChunkRecipeResult result = ChunkRecipeExecutor::execute(ChunkSpec{}, recipe);
+    requireInvalid(result.report, "heightM must be finite");
+}
+
 void testRejectsUnsupportedRecipeOperation() {
     ChunkRecipe recipe;
     recipe.ops.push_back(ChunkRecipeOp{
@@ -314,11 +353,12 @@ int main() {
         testFillHeightRecipe();
         testSetHeightDiscIsAbsolute();
         testFlattenRectOverridesEarlierDisc();
-        testCutHeightDiscLowersHeight();
+        testCutHeightDiscLowersHeightAndClampsToZMin();
         testOperationOrderIsDeterministic();
         testOutOfBoundsShapesClipSafely();
         testRejectsNegativeRadius();
         testRejectsZeroRectSize();
+        testRejectsNanHeight();
         testRejectsUnsupportedRecipeOperation();
         testRejectsInvalidResultTerrain();
         return 0;

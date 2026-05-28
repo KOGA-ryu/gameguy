@@ -76,6 +76,15 @@ void testCutHeightDisc() {
     requireValidTerrain(spec, terrain);
     require(terrain.heightM[geometry::cellIndexFor(15, 15)] == 0.5f, "cut disc should lower center cell");
     require(terrain.heightM[geometry::cellIndexFor(0, 0)] == 1.0f, "cut disc should not affect far corner");
+
+    ChunkBuilder::cutHeightDisc(spec, terrain, CutHeightDiscOp{
+        .centerM = Vec2{0.0f, 0.0f},
+        .radiusM = 1.0f,
+        .depthM = 1.0f,
+    });
+
+    requireValidTerrain(spec, terrain);
+    require(terrain.heightM[geometry::cellIndexFor(15, 15)] == spec.zMin, "cut disc should clamp to zMin");
 }
 
 void testFlattenRect() {

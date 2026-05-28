@@ -24,7 +24,7 @@ one uint8 surface id per cell
 odd-r hex neighbor and footprint geometry helpers
 terrain-only builder operations
 C++-only ordered terrain recipes using world-meter coordinates
-absolute SetHeightDisc and subtractive CutHeightDisc recipe operations
+absolute SetHeightDisc and zMin-clamped CutHeightDisc recipe operations
 recipe masks derived once after ordered operations
 walkable, slope, and fall-edge masks derived from terrain
 blueprint objects with id, type, position, size, rotation, asset, and anchor fields

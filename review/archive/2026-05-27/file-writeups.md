@@ -169,7 +169,7 @@ Terrain mask validation recomputes expected masks from `ChunkGeometry`, so deriv
 
 Implements terrain construction primitives.
 
-It can make blank terrain with default ground surface, fill all heights, set a disc to an absolute height, flatten a rectangle to an absolute height, cut a disc by subtracting depth, and derive walkable/slope/fall masks from neighbor height deltas.
+It can make blank terrain with default ground surface, fill all heights, set a disc to an absolute height, flatten a rectangle to an absolute height, cut a disc by subtracting depth clamped to `spec.zMin`, and derive walkable/slope/fall masks from neighbor height deltas.
 
 It also implements raw no-mask mutation functions used by recipes. These raw functions assert their preconditions in debug builds so they do not silently disagree with recipe validation.
 
@@ -231,7 +231,7 @@ It covers blank terrain creation, fill height, absolute set-height discs, cut-he
 
 Tests the ordered recipe contract.
 
-It covers empty recipes, fill height, absolute `SetHeightDisc`, `FlattenRect` overriding earlier ops, `CutHeightDisc` lowering height, deterministic operation order, out-of-bounds shape clipping, invalid negative radius, invalid zero rect size, unsupported op type, and invalid output terrain.
+It covers empty recipes, fill height, absolute `SetHeightDisc`, `FlattenRect` overriding earlier ops, `CutHeightDisc` lowering height and clamping to `spec.zMin`, deterministic operation order, out-of-bounds shape clipping, invalid negative radius, invalid zero rect size, invalid NaN height, unsupported op type, and invalid output terrain.
 
 These tests enforce that `ChunkRecipeOp` is the command-list layer and that recipe output must pass terrain validation.
 
@@ -254,4 +254,3 @@ It reads a runtime chunk file, validates the spec, terrain, and blueprint object
 Builds the `gameguy_chunk_inspect` command-line tool.
 
 It reads a runtime chunk file and prints a compact summary: dimensions, bounds, height min/max, object count, and terrain mask counts. It is for quick human inspection of binary chunk output.
-
