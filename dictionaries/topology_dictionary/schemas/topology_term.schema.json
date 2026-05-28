@@ -1,0 +1,24 @@
+{
+  "schema": "topology_term_schema_v0",
+  "required_fields": [
+    "term_id",
+    "category",
+    "plain_name",
+    "description",
+    "elevation_behavior",
+    "traversal_behavior",
+    "visibility_behavior",
+    "combat_affordances",
+    "geometry_requirements",
+    "possible_geomorph_processes",
+    "validation"
+  ],
+  "allowed_categories": [
+    "topology_feature",
+    "topology_relation",
+    "site_type",
+    "terrain_operation",
+    "affordance_output"
+  ],
+  "term_id_pattern": "^[a-z][a-z0-9_]*$"
+}

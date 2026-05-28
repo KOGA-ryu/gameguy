@@ -1,0 +1,62 @@
+{
+  "schema": "mac_seed_v1_import_receipt",
+  "created_at_utc": "2026-05-27T23:10:00Z",
+  "source_repo": "/Users/kogaryu/game/mosaic_dungeon_floor_v0",
+  "target_repo": "/home/kogaRyu/gameguy",
+  "staging_path": "imports/mac_seed_v1",
+  "staging_removed_after_promotion": true,
+  "imported_lanes": [
+    {
+      "source": "geometry_dictionary/",
+      "target": "dictionaries/geometry_dictionary/"
+    },
+    {
+      "source": "topology_dictionary/",
+      "target": "dictionaries/topology_dictionary/"
+    },
+    {
+      "source": "contracts/",
+      "target": "contracts/"
+    },
+    {
+      "source": "data/architecture/contracts/",
+      "target": "data/architecture/contracts/"
+    },
+    {
+      "source": "data/architecture/map_templates/",
+      "target": "data/architecture/map_templates/"
+    },
+    {
+      "source": "data/architecture/taxonomy/source_measurements/",
+      "target": "data/architecture/taxonomy/source_measurements/"
+    }
+  ],
+  "excluded": [
+    "generated architecture outputs",
+    "proof renders",
+    "Blender proof scenes",
+    "pattern lab generated outputs",
+    "virtual environments",
+    "Python caches",
+    "macOS metadata",
+    "zip handoff bundles"
+  ],
+  "validation": [
+    {
+      "command": "find imports/mac_seed_v1 -name '*.json' -print0 | xargs -0 -n 1 python3 -m json.tool >/dev/null",
+      "status": "pass"
+    },
+    {
+      "command": "find dictionaries contracts data/architecture -name '*.json' -print0 | xargs -0 -n 1 python3 -m json.tool >/dev/null",
+      "status": "pass"
+    }
+  ],
+  "promoted_counts": {
+    "files_under_dictionaries_contracts_data_architecture": 126,
+    "json_files_under_dictionaries_contracts_data_architecture": 120
+  },
+  "no_generated_outputs_copied": true,
+  "no_proof_renders_copied": true,
+  "no_scripts_copied": true,
+  "summary": "Copied selected Mac prototype contracts, dictionaries, and architecture authoring data into the clean Linux gameguy repo after staged JSON validation."
+}
