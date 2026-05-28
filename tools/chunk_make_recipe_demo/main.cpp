@@ -1,5 +1,5 @@
 #include "gameguy/chunk/ChunkBinary.hpp"
-#include "gameguy/chunk/ChunkGeometry.hpp"
+#include "gameguy/chunk/ChunkPreview.hpp"
 #include "gameguy/chunk/ChunkRecipe.hpp"
 
 #include <algorithm>
@@ -12,6 +12,7 @@
 #include <iostream>
 #include <ostream>
 #include <stdexcept>
+#include <string>
 #include <string_view>
 
 namespace {
@@ -28,13 +29,6 @@ std::size_t countNonZero(const std::array<std::uint8_t, gameguy::chunk::kChunkCe
     return static_cast<std::size_t>(std::count_if(values.begin(), values.end(), [](std::uint8_t value) {
         return value != 0;
     }));
-}
-
-void ensureParentDirectory(const std::filesystem::path& path) {
-    const std::filesystem::path parent = path.parent_path();
-    if (!parent.empty()) {
-        std::filesystem::create_directories(parent);
-    }
 }
 
 gameguy::chunk::ChunkRecipeOp fillHeight(float heightM) {
@@ -151,14 +145,20 @@ TerrainSummary summarizeTerrain(const gameguy::chunk::ChunkTerrain& terrain) {
 }
 
 void printUsage(std::ostream& out) {
-    out << "usage: gameguy_chunk_make_recipe_demo <recipe_name> <output_terrain.bin> [receipt.json]\n";
+    out << "usage: gameguy_chunk_make_recipe_demo <recipe_name> <output_dir>\n";
     out << "recipe names: flat, plateau, pit, plot_pad, ravine_basic\n";
 }
 
-void printSuccessSummary(std::string_view recipeName, const std::filesystem::path& outputPath,
-                         const TerrainSummary& summary) {
+void printSuccessSummary(std::string_view recipeName, const std::filesystem::path& outputDir,
+                         const std::filesystem::path& terrainPath, const std::filesystem::path& receiptPath,
+                         const std::filesystem::path& heightPreviewPath,
+                         const std::filesystem::path& masksPreviewPath, const TerrainSummary& summary) {
     std::cout << "recipe: " << recipeName << '\n';
-    std::cout << "wrote recipe demo terrain: " << outputPath << '\n';
+    std::cout << "output dir: " << outputDir << '\n';
+    std::cout << "terrain: " << terrainPath << '\n';
+    std::cout << "receipt: " << receiptPath << '\n';
+    std::cout << "height preview: " << heightPreviewPath << '\n';
+    std::cout << "masks preview: " << masksPreviewPath << '\n';
     std::cout << "height min: " << summary.minHeightM << '\n';
     std::cout << "height max: " << summary.maxHeightM << '\n';
     std::cout << "walkable cells: " << summary.walkableCells << '\n';
@@ -276,13 +276,13 @@ void writeRecipeOpsJson(std::ostream& out, const gameguy::chunk::ChunkRecipe& re
 void writeReceipt(
     const std::filesystem::path& receiptPath,
     const std::filesystem::path& terrainPath,
+    const std::filesystem::path& heightPreviewPath,
+    const std::filesystem::path& masksPreviewPath,
     std::string_view recipeName,
     const gameguy::chunk::ChunkSpec& spec,
     const gameguy::chunk::ChunkRecipe& recipe,
     const TerrainSummary& summary,
     bool validationPassed) {
-    ensureParentDirectory(receiptPath);
-
     std::ofstream out(receiptPath);
     if (!out) {
         throw std::runtime_error("failed to open receipt file: " + receiptPath.string());
@@ -327,6 +327,12 @@ void writeReceipt(
     out << "  \"outputs\": {\n";
     out << "    \"terrain_bin\": ";
     writeJsonString(out, terrainPath.string());
+    out << ",\n";
+    out << "    \"height_preview\": ";
+    writeJsonString(out, heightPreviewPath.string());
+    out << ",\n";
+    out << "    \"masks_preview\": ";
+    writeJsonString(out, masksPreviewPath.string());
     out << '\n';
     out << "  }\n";
     out << "}\n";
@@ -336,20 +342,30 @@ void writeReceipt(
     }
 }
 
+void writePreviewFile(const std::filesystem::path& path, const gameguy::chunk::ChunkTerrain& terrain,
+                      gameguy::chunk::ChunkPreviewMode mode) {
+    std::ofstream out(path);
+    if (!out) {
+        throw std::runtime_error("failed to open preview file: " + path.string());
+    }
+
+    gameguy::chunk::writePreview(out, terrain, mode);
+    if (!out) {
+        throw std::runtime_error("failed to write preview file: " + path.string());
+    }
+}
+
 } // namespace
 
 int main(int argc, char** argv) {
-    if (argc != 3 && argc != 4) {
+    if (argc != 3) {
         printUsage(std::cerr);
         return 2;
     }
 
     try {
-        const std::string_view recipeName = argv[1];
-        const std::filesystem::path outputPath = argv[2];
-        const bool writeReceiptRequested = argc == 4;
-        const std::filesystem::path receiptPath = writeReceiptRequested ? std::filesystem::path{argv[3]} :
-                                                                    std::filesystem::path{};
+        const std::string recipeName = argv[1];
+        const std::filesystem::path outputDir = argv[2];
         const gameguy::chunk::ChunkSpec spec;
         gameguy::chunk::ChunkRecipe recipe;
         if (!makeRecipeByName(recipeName, spec, recipe)) {
@@ -365,15 +381,25 @@ int main(int argc, char** argv) {
             return 1;
         }
 
-        ensureParentDirectory(outputPath);
-        gameguy::chunk::ChunkBinaryWriter::writeTerrain(outputPath, result.terrain);
-
-        const TerrainSummary summary = summarizeTerrain(result.terrain);
-        if (writeReceiptRequested) {
-            writeReceipt(receiptPath, outputPath, recipeName, spec, recipe, summary, result.ok());
+        std::filesystem::create_directories(outputDir);
+        if (!std::filesystem::is_directory(outputDir)) {
+            throw std::runtime_error("output path is not a directory: " + outputDir.string());
         }
 
-        printSuccessSummary(recipeName, outputPath, summary);
+        const std::filesystem::path terrainPath = outputDir / (recipeName + "_terrain.bin");
+        const std::filesystem::path receiptPath = outputDir / (recipeName + "_receipt.json");
+        const std::filesystem::path heightPreviewPath = outputDir / (recipeName + "_height.txt");
+        const std::filesystem::path masksPreviewPath = outputDir / (recipeName + "_masks.txt");
+        const TerrainSummary summary = summarizeTerrain(result.terrain);
+
+        gameguy::chunk::ChunkBinaryWriter::writeTerrain(terrainPath, result.terrain);
+        writeReceipt(receiptPath, terrainPath, heightPreviewPath, masksPreviewPath, recipeName, spec, recipe, summary,
+                     result.ok());
+        writePreviewFile(heightPreviewPath, result.terrain, gameguy::chunk::ChunkPreviewMode::Height);
+        writePreviewFile(masksPreviewPath, result.terrain, gameguy::chunk::ChunkPreviewMode::Masks);
+
+        printSuccessSummary(recipeName, outputDir, terrainPath, receiptPath, heightPreviewPath, masksPreviewPath,
+                            summary);
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << '\n';

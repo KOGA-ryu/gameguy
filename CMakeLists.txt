@@ -10,6 +10,7 @@ add_library(gameguy_core
     src/chunk/ChunkBinary.cpp
     src/chunk/ChunkBuilder.cpp
     src/chunk/ChunkGeometry.cpp
+    src/chunk/ChunkPreview.cpp
     src/chunk/ChunkRecipe.cpp
     src/chunk/ChunkValidator.cpp
 )
