@@ -46,6 +46,9 @@ add_gameguy_test(gameguy_chunk_recipe_tests tests/chunk/ChunkRecipeTests.cpp)
 add_executable(gameguy_chunk_make_blank tools/chunk_make_blank/main.cpp)
 target_link_libraries(gameguy_chunk_make_blank PRIVATE gameguy_core)
 
+add_executable(gameguy_chunk_make_recipe_demo tools/chunk_make_recipe_demo/main.cpp)
+target_link_libraries(gameguy_chunk_make_recipe_demo PRIVATE gameguy_core)
+
 add_executable(gameguy_chunk_validate tools/chunk_validate/main.cpp)
 target_link_libraries(gameguy_chunk_validate PRIVATE gameguy_core)
 

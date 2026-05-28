@@ -1,6 +1,12 @@
 # 2026-05-27 File Write-Ups
 
-This archive explains the files created or materially changed during the chunk contract, builder, and recipe work.
+Session metadata:
+
+```text
+codex_thread_id: 019e6bb2-8856-7cb1-a7d8-7a13c64821b3
+```
+
+This ledger explains the files created or materially changed during the chunk contract, builder, and recipe work.
 
 ## Build Wiring
 
