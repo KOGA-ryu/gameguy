@@ -7,6 +7,8 @@ Public contracts live in `include/gameguy/chunk/`:
 ```text
 ChunkTypes.hpp
 ChunkGeometry.hpp
+ChunkBuilder.hpp
+ChunkRecipe.hpp
 ChunkValidator.hpp
 ChunkBinary.hpp
 ```
@@ -20,6 +22,10 @@ one fixed 32x32 terrain grid
 1024 height cells
 one uint8 surface id per cell
 odd-r hex neighbor and footprint geometry helpers
+terrain-only builder operations
+C++-only ordered terrain recipes using world-meter coordinates
+absolute SetHeightDisc and subtractive CutHeightDisc recipe operations
+recipe masks derived once after ordered operations
 walkable, slope, and fall-edge masks derived from terrain
 blueprint objects with id, type, position, size, rotation, asset, and anchor fields
 binary terrain, blueprint, and runtime chunk persistence
@@ -34,4 +40,7 @@ gameplay systems
 asset pipeline systems
 world streaming
 physics simulation
+recipe parsers
+JSON recipe loading
+blueprint object generation from recipes
 ```

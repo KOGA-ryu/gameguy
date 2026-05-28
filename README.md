@@ -36,6 +36,8 @@ ChunkSpec
 ChunkTerrain
 BlueprintObject
 ChunkGeometry
+ChunkBuilder
+ChunkRecipe
 ChunkValidator
 ChunkBinaryWriter
 ChunkBinaryReader
@@ -72,6 +74,10 @@ surfaceId must map to a known nonzero SurfaceType
 heightM must be finite, within z bounds, and aligned to verticalStepM
 walkable/slope/fall masks are derived from odd-r hex neighbors
 hexRadiusM must match cellSizeM until a richer hex metric model exists
+ChunkBuilder creates terrain only; it does not place blueprint objects
+ChunkRecipe is an ordered C++ terrain operation list; it has no parser and no JSON contract
+ChunkRecipe uses world-meter coordinates and separates absolute SetHeightDisc from subtractive CutHeightDisc
+ChunkRecipe derives masks once after ordered ops, then validates terrain before promotion
 BlueprintObject ids are unique and nonzero
 assetId is required
 anchorId is either zero or references another object in the same chunk

@@ -8,7 +8,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(gameguy_core
     src/chunk/ChunkBinary.cpp
+    src/chunk/ChunkBuilder.cpp
     src/chunk/ChunkGeometry.cpp
+    src/chunk/ChunkRecipe.cpp
     src/chunk/ChunkValidator.cpp
 )
 
@@ -38,6 +40,8 @@ add_gameguy_test(gameguy_chunk_validator_terrain_tests tests/chunk/ChunkValidato
 add_gameguy_test(gameguy_chunk_validator_blueprint_tests tests/chunk/ChunkValidatorBlueprintTests.cpp)
 add_gameguy_test(gameguy_chunk_binary_roundtrip_tests tests/chunk/ChunkBinaryRoundTripTests.cpp)
 add_gameguy_test(gameguy_chunk_geometry_tests tests/chunk/ChunkGeometryTests.cpp)
+add_gameguy_test(gameguy_chunk_builder_tests tests/chunk/ChunkBuilderTests.cpp)
+add_gameguy_test(gameguy_chunk_recipe_tests tests/chunk/ChunkRecipeTests.cpp)
 
 add_executable(gameguy_chunk_make_blank tools/chunk_make_blank/main.cpp)
 target_link_libraries(gameguy_chunk_make_blank PRIVATE gameguy_core)
